@@ -1,0 +1,34 @@
+name: Create My Specs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  specs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write MY_SPECS.md
+        run: |
+          cat > MY_SPECS.md <<'EOF'
+          # My Specs
+
+          | Component | Details |
+          |-----------|---------|
+          | Model     | Dell Latitude E6410 |
+          | Processor | Intel Core i5-520M (2.40GHz, Turbo Boost 2.93GHz) |
+          | RAM       | 4GB DDR3 |
+          | HDD       | 160GB 7200rpm |
+          | Graphics  | Intel HD Graphics 64MB |
+          EOF
+
+      - name: Show specs in run summary
+        run: cat MY_SPECS.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload specs file
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-specs
+          path: MY_SPECS.md
